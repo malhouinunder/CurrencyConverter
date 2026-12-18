@@ -34,7 +34,7 @@ jobs:
       - name: Run Unit Tests
         run: dotnet test CurrencyConverter.Tests/CurrencyConverter.Tests.csproj --configuration Release
 
-            - name: Publish MAUI App
+      - name: Publish MAUI App
         run: >
           dotnet publish CurrencyConverter.App/CurrencyConverter.App.csproj
           --configuration Release
