@@ -1,3 +1,4 @@
+
 name: Build and Test
 
 on:
@@ -13,32 +14,36 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      # Получение исходного кода из репозитория
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Установка .NET 10
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
 
-      # Установка MAUI workload
       - name: Install MAUI workload
         run: dotnet workload install maui
 
-      # Сборка Core
       - name: Build Core
         run: dotnet build CurrencyConverter.Core/CurrencyConverter.Core.csproj --configuration Release
 
-      # Сборка API
       - name: Build API
         run: dotnet build CurrencyConverter.Api/CurrencyConverter.Api.csproj --configuration Release
 
-      # Сборка MAUI-приложения под Windows
       - name: Build MAUI App
-        run: dotnet build CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release -f net10.0-windows10.0.19041.0
+        run: dotnet publish CurrencyConverter.App/CurrencyConverter.App.csproj --configuration Release -f net10.0-windows10.0.19041.0 -p:WindowsPackageType=None -p:RuntimeIdentifier=win-x64 --output ./publish
 
-      # Запуск модульных тестов
       - name: Run Unit Tests
         run: dotnet test CurrencyConverter.Tests/CurrencyConverter.Tests.csproj --configuration Release
+
+      - name: Create ZIP archive
+        run: Compress-Archive -Path ./publish/* -DestinationPath ./CurrencyConverter-Windows.zip
+
+      - name: Upload application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CurrencyConverter-Windows
+          path: CurrencyConverter-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
