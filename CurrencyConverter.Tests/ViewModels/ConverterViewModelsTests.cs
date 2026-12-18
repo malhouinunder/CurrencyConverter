@@ -1,8 +1,9 @@
 ﻿
-using System.Net.Http;
 using CurrencyConverter.Core.Interfaces;
 using CurrencyConverter.Core.Models;
 using CurrencyConverter.Core.ViewModels;
+using System.Globalization;
+using System.Net.Http;
 
 namespace CurrencyConverter.Tests.ViewModels;
 
@@ -100,7 +101,10 @@ public class ConverterViewModelTests
 
         _viewModel.ToCurrency = GetCurrency("EUR");
 
-        Assert.Equal("0,8", _viewModel.AmountTo);
+        Assert.Equal(
+            0.8m,
+            decimal.Parse(_viewModel.AmountTo, CultureInfo.CurrentCulture)
+        );
     }
 
     [Fact]
