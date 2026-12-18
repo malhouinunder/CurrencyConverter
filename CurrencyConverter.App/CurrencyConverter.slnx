@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../CurrencyConverter.Api/CurrencyConverter.Api.csproj" Id="429b44bc-cf5c-499b-a39f-a2e972cf3864" />
+  <Project Path="../CurrencyConverter.Core/CurrencyConverter.Core.csproj" />
+  <Project Path="../CurrencyConverter.Tests/CurrencyConverter.Tests.csproj" />
+  <Project Path="CurrencyConverter.App.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
