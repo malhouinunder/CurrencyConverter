@@ -1,4 +1,5 @@
 ﻿
+using CurrencyConverter.App.Services;
 using CurrencyConverter.Core.ViewModels;
 
 namespace CurrencyConverter.App.Views;
@@ -6,12 +7,18 @@ namespace CurrencyConverter.App.Views;
 public partial class MainPage : ContentPage
 {
     private readonly ConverterViewModel _viewModel;
+    private readonly ApiProcessService _apiProcessService;
+    private bool _initialized;
 
-    public MainPage(ConverterViewModel viewModel)
+    public MainPage(
+        ConverterViewModel viewModel,
+        ApiProcessService apiProcessService)
     {
         InitializeComponent();
 
         _viewModel = viewModel;
+        _apiProcessService = apiProcessService;
+
         BindingContext = _viewModel;
     }
 
@@ -19,7 +26,20 @@ public partial class MainPage : ContentPage
     {
         base.OnAppearing();
 
-        if (_viewModel.Currencies.Count == 0)
+        if (_initialized)
+            return;
+
+        _initialized = true;
+
+        try
+        {
+            await _apiProcessService.StartAsync();
             await _viewModel.LoadRatesCommand.ExecuteAsync(null);
+        }
+        catch (Exception ex)
+        {
+            _viewModel.StatusMessage =
+                $"Не удалось запустить сервер: {ex.Message}";
+        }
     }
 }

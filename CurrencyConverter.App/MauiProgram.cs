@@ -25,7 +25,7 @@ public static class MauiProgram
         {
             return new HttpClient
             {
-                BaseAddress = new Uri("http://localhost:5070/")
+                BaseAddress = new Uri("http://127.0.0.1:5070/")
             };
         });
 
@@ -34,6 +34,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<ConverterViewModel>();
 
         builder.Services.AddSingleton<MainPage>();
+
+        builder.Services.AddSingleton<ApiProcessService>();
 
 #if DEBUG
         builder.Logging.AddDebug();

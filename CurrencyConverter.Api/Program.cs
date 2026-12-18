@@ -3,6 +3,8 @@ using CurrencyConverter.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.UseUrls("http://127.0.0.1:5070");
+
 builder.Services.AddMemoryCache();
 
 builder.Services.AddHttpClient<ICurrencyRatesService,
@@ -33,5 +35,7 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/health", () => Results.Ok("API is running"));
 
 app.Run();
